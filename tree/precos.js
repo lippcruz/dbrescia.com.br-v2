@@ -9,12 +9,11 @@ window.DBRESCIA_PRECOS = (() => {
     infantil,
     buffet: '119,90'
   });
-  const premium = tabela('189,90', '199,90', '174,90', '99,90');
-  const paraiso = tabela('179,90', '189,90', '169,90', '99,90');
-  const intermediaria = tabela('159,90', '179,90', '149,90', '99,90');
-  const padrao = tabela('154,90', '169,90', '144,90', '89,90');
-  // Vila Mariana abre em dezembro de 2026, já com a tabela de dezembro (usuário, 2026-11-19).
-  const vilaMariana = tabela('189,90', '199,90', '179,90', '99,90');
+  // Tabela de dezembro de 2026 (usuário, 2026-12-01). Jantar: valor único, todos os dias.
+  const grupoA = tabela('164,90', '179,90', '154,90', '99,90'); // Santo André, Guarulhos, Marginal Tietê
+  const grupoB = tabela('169,90', '189,90', '159,90', '99,90'); // São Bernardo, Morumbi
+  const grupoC = tabela('189,90', '199,90', '179,90', '99,90'); // Paraíso, Vila Mariana, Barra Funda
+  const grupoD = tabela('199,90', '209,90', '184,90', '99,90'); // Faria Lima
 
   // Promoções: aparecem como "de / por". Sem `ate`, ficam no ar até serem removidas daqui;
   // com `ate: 'AAAA-MM-DD'`, somem sozinhas depois dessa data (inclusive).
@@ -41,18 +40,18 @@ window.DBRESCIA_PRECOS = (() => {
 
   return {
     cartas,
-    vigencia: 'novembro de 2026',
+    vigencia: 'dezembro de 2026',
     promocoes,
     unidades: {
-      'faria-lima': premium,
-      'barra-funda': premium,
-      paraiso,
-      morumbi: intermediaria,
-      'sao-bernardo': intermediaria,
-      'santo-andre': padrao,
-      guarulhos: padrao,
-      'vila-mariana': vilaMariana,
-      'marginal-tiete': padrao
+      'santo-andre': grupoA,
+      guarulhos: grupoA,
+      'marginal-tiete': grupoA,
+      'sao-bernardo': grupoB,
+      morumbi: grupoB,
+      paraiso: grupoC,
+      'vila-mariana': grupoC,
+      'barra-funda': grupoC,
+      'faria-lima': grupoD
     }
   };
 })();
